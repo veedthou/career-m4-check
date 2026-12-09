@@ -125,26 +125,92 @@ footer{max-width:760px;margin:10px auto 0;padding:0 18px 18px;font-size:.85rem;c
     "src": "Module 4"
    },
    {
-    "q": "You see a posting titled 'Growth Hacker.' How does the course say to understand what the role really is?",
-    "a": "Look past the title to the responsibilities, required skills, reporting structure and scope of the role.",
+    "q": "Which statement is the strongest value proposition?",
+    "a": "I'm a marketing student who helps brands reach audiences through data-driven social campaigns that grew engagement 40%.",
     "d": [
-     "Assume it is a senior role because an unusual title usually signals more responsibility.",
-     "Skip it, because nontraditional job titles usually don't correspond to real, established roles.",
-     "Treat it as identical to every other marketing title, since employers use the terms interchangeably in their postings."
+     "I'm a hard-working team player who learns quickly, adapts easily and loves a good challenge in any workplace.",
+     "I'm a marketing major who is open to any kind of job in any industry and willing to start immediately.",
+     "I'm passionate about marketing and eager to grow, learn and make a difference at a great company."
     ],
-    "why": "Titles are not standardized, and creative titles often map to more traditional functional roles. Function, context and scope tell you more.",
+    "why": "A strong value proposition combines who you are, what you offer, who you serve or what problem you solve, and what makes you different, with evidence.",
+    "src": "Module 4"
+   },
+   {
+    "q": "Which statement provides evidence of a skill rather than only claiming it?",
+    "a": "As treasurer of the Engineering Club, I tracked expenses for six events and kept every one within budget.",
+    "d": [
+     "I'm a great communicator and a natural leader who people always seem to follow and respect.",
+     "I'm an excellent leader with strong people skills and a proven ability to motivate any team.",
+     "I'm a hard worker and a reliable team player who always goes above and beyond the assignment."
+    ],
+    "why": "Claims without evidence aren't convincing. Specific actions and results make your skills believable, whether on a resume or in an interview.",
+    "src": "Module 4"
+   },
+   {
+    "q": "A student drafts a structured job search plan and sets short- and long-term professional goals. Which pillar of Career Readiness does this reflect most directly?",
+    "a": "Plan & Manage Career Paths",
+    "d": [
+     "Discover & Understand Values and Interests",
+     "Gain & Develop Knowledge and Skills",
+     "Make & Leverage Connections"
+    ],
+    "why": "Plan & Manage Career Paths covers strategy and decision-making, including a structured job search plan and short- and long-term goals.",
+    "src": "Module 1"
+   },
+   {
+    "q": "Your industry shifts and your plans have to change. Which statement about career paths matches the course?",
+    "a": "Career paths are rarely linear, so planning means building skills for transitions, not predicting steps.",
+    "d": [
+     "A good plan maps out every step through retirement so that no later change should ever be needed.",
+     "Changing direction means the original plan failed, so it should be avoided wherever that is possible.",
+     "Once you choose a path in college, your main task is to stay on it and avoid any detours or pauses."
+    ],
+    "why": "The course says career paths are rarely linear and that managing yours means building skills to navigate transitions confidently.",
+    "src": "Module 1"
+   },
+   {
+    "q": "According to the course, what happens when you repeatedly act against your values?",
+    "a": "Stress signals build over time, which can lead to burnout and disengagement.",
+    "d": [
+     "Your brain adapts quickly, so the conflict stops mattering after the first few months.",
+     "Your performance usually improves, because pressure pushes people to work harder.",
+     "Nothing changes, because values affect your mood but not your engagement or retention."
+    ],
+    "why": "The course says that repeatedly acting against your values raises stress, such as cortisol, and over time leads to burnout and disengagement.",
+    "src": "Module 2"
+   },
+   {
+    "q": "What do your interests tend to predict, according to the course?",
+    "a": "Whether daily work will feel engaging or exhausting over the long term, even if not fixing your job title.",
+    "d": [
+     "The exact job title you will hold, since each interest maps neatly to a single occupation in the market.",
+     "How much you will earn, because interests are tied directly to the salary ranges in each field of work.",
+     "Whether you can learn new skills, because interests set a fixed limit on the abilities that you can build."
+    ],
+    "why": "The course says interests do not always determine your exact job title, but they strongly predict whether work will be engaging or exhausting.",
+    "src": "Module 2"
+   },
+   {
+    "q": "A student shadows a marketing team and becomes fascinated by the data analytics side. What does this illustrate about testing a career idea?",
+    "a": "Testing replaces assumptions with evidence and can surface interests you did not expect.",
+    "d": [
+     "Testing is only useful when it confirms the career you already planned to pursue.",
+     "Interests should be settled by research alone, so a surprise means the research was done wrong.",
+     "Testing a field is worth doing only after you have accepted a full-time position in it."
+    ],
+    "why": "The course says testing accelerates clarity because it replaces assumptions with evidence, and gives unexpected interests emerging as one example of what testing can reveal.",
     "src": "Module 3"
    },
    {
-    "q": "Which VIPS element acts as your 'internal compass' for what feels meaningful and which trade-offs you will accept?",
-    "a": "Values",
+    "q": "Which description matches job shadowing?",
+    "a": "Spending a few hours or a full day observing someone at work.",
     "d": [
-     "Interests",
-     "Personality",
-     "Strengths"
+     "Holding a 20-30 minute conversation with a professional about their career path.",
+     "Taking temporary work in a professional setting, either paid or unpaid.",
+     "Offering your time and skills to a nonprofit organization or community group."
     ],
-    "why": "Values shape how you define success and the trade-offs you are willing, or unwilling, to make. Interests hold your attention, personality is how you show up and strengths are where you excel with less effort.",
-    "src": "Module 2"
+    "why": "Job shadowing is observing a professional at work for a few hours or a day. The other descriptions are informational interviews, internships and volunteering.",
+    "src": "Module 3"
    }
   ]
  }
@@ -403,11 +469,11 @@ function renderResults(){
 
 /* ---------- entry ---------- */
 function renderCheckIntro(){
-  var upto = D.module === 1 ? 'Module 1' : 'Modules 1 to ' + D.module;
+  var upto = D.module === 2 ? 'Module 1' : 'Modules 1 to ' + (D.module - 1);
   var need = Math.ceil(D.quiz.questions.length * D.passPct / 100);
   show(card([head('Cumulative check'),
     h('h1', {'data-focus':true, text:'Check your understanding'}),
-    h('p', {text:D.quiz.questions.length + ' questions on what you have learned so far (' + upto + '). The questions mix the new module with ideas from earlier ones, which is how knowledge sticks.'}),
+    h('p', {text: D.module === 1 ? (D.quiz.questions.length + ' questions on what you have learned in Module 1.') : (D.quiz.questions.length + ' questions: five on this module and two from each earlier module (' + upto + '). Revisiting earlier ideas is how knowledge sticks.')}),
     h('p', {text:"You'll see feedback after each question. Passing is " + D.passPct + '% (' + need + ' of ' + D.quiz.questions.length + '). You can retake the check as many times as you like.'}),
     h('div', {class:'btns'}, [h('button', {class:'btn', type:'button', text:'Start the check', onclick:startQuiz})])]));
 }
